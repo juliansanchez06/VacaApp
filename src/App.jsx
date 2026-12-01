@@ -284,7 +284,7 @@ function getEstadoVacio() {
     campoRecria: {
       ternerosLiquidaMachos: 0, ternerosLiquidaHembras: 0,
       ternerosCompraMachos: 0, ternerosCompraHembras: 0,
-      novillos: 0, vaquillonaRecria: 0, mej: 0, machosEnteros: 0, machosEnteros: 0,
+      novillos: 0, vaquillonaRecria: 0, mej: 0, machosEnteros: 0,
       pctMortandadRecria: 2, gdpNovilloInv: 0.5, gdpVaquillonaDesc: 0.5,
       precioCompraKgRecria: 0, pesoEntradaRecria: 180, cabCompradasRecria: 0,
     },
@@ -2272,7 +2272,7 @@ function PoderDeCompra({ onGuardar, onToast, initialVenta, onAgregarAlCampo }) {
   return (
     <div className="rounded-3xl border p-5 md:p-6 space-y-5 card-hover" style={{ background: "#fff", borderColor: "#E6EBE5" }}>
       <div className="flex items-center gap-3">
-        <span className="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0" style={{ background: "#E9F4EC", color: "#2F9D4E" }}>⇄</span>
+        <span className="w-11 h-11 flex items-center justify-center text-xl shrink-0" style={{ borderRadius: 16, background: "#E9F4EC", color: "#2F9D4E" }}>⇄</span>
         <div>
           <p className="text-lg font-bold tracking-tight" style={{ fontFamily: "'Space Grotesk','Plus Jakarta Sans',sans-serif", color: "#163049" }}>Poder de Compra — Triangulación Venta / Compra</p>
           <p className="text-xs" style={{ color: "#66767B" }}>¿Si vendo X, cuántos Y puedo comprar? Los gastos comerciales se aplican automáticamente.</p>
@@ -5189,7 +5189,7 @@ function ChacraAlimento({ onGuardar, onToast, onAgregarAlCampo }) {
           ))}
         </div>
 
-        <div className="rounded-2xl p-4 flex items-start gap-3" style={{ background: "#E9F4EC", border: "1px solid #CFE7D6" }}>
+        <div className=" p-4 flex items-start gap-3" style={{ borderRadius: 16, background: "#E9F4EC", border: "1px solid #CFE7D6" }}>
           <span className="text-2xl shrink-0">🏆</span>
           <div>
             <p className="text-base font-bold" style={{ fontFamily: "'Space Grotesk','Plus Jakarta Sans',sans-serif", color: "#1F6E33", margin: 0 }}>
@@ -5913,7 +5913,7 @@ function VistaMovimientos({ movimientos, setMovimientos, onDeshacerMovimiento, o
           {[...movimientosAnio].sort((a,b) => (b.fecha ?? "").localeCompare(a.fecha ?? "")).map(m => {
             if (m.tipo === "traspaso") {
               return (
-                <div key={m.id} className="rounded-2xl border-2 p-3 flex items-center gap-3" style={{ background: "#EAF1F0", borderColor: "#9DBAB0" }}>
+                <div key={m.id} className=" border-2 p-3 flex items-center gap-3" style={{ borderRadius: 16, background: "#EAF1F0", borderColor: "#9DBAB0" }}>
                   <span className="text-2xl">{m.emoji ?? "🔄"}</span>
                   <div className="flex-1 min-w-0">
                     <p className="font-black text-sm" style={{ color: "#163D44" }}>{m.label}</p>
@@ -6495,7 +6495,7 @@ function VistaHistorico({ historialAnos = {}, actual, onVerAno, onEditarNota }) 
     <div className="space-y-4">
       <div className="rounded-3xl p-5" style={{ background: "#fff", border: "1px solid #E6EBE5" }}>
         <div className="flex items-center gap-3 mb-1">
-          <span className="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0" style={{ background: "#E9F4EC" }}>📈</span>
+          <span className="w-11 h-11 flex items-center justify-center text-xl shrink-0" style={{ borderRadius: 16, background: "#E9F4EC" }}>📈</span>
           <div>
             <p className="text-lg font-bold tracking-tight" style={{ fontFamily: DISPLAY, color: "#163049" }}>Histórico — comparativa de ejercicios</p>
             <p className="text-xs" style={{ color: "#66767B" }}>Cada columna es un año ganadero. Los cerrados guardan la foto real del cierre; el año en curso se calcula en vivo.</p>
@@ -6593,7 +6593,7 @@ function SemaforoNegocio({ indicadores }) {
     <div className="space-y-4">
       <div className="rounded-3xl p-5" style={{ background: "#fff", border: "1px solid #E6EBE5" }}>
         <div className="flex items-center gap-3 mb-1">
-          <span className="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0" style={{ background: "#E9F4EC" }}>🚦</span>
+          <span className="w-11 h-11 flex items-center justify-center text-xl shrink-0" style={{ borderRadius: 16, background: "#E9F4EC" }}>🚦</span>
           <div>
             <p className="text-lg font-bold tracking-tight" style={{ fontFamily: DISPLAY, color: "#163049" }}>Semáforo del negocio</p>
             <p className="text-xs" style={{ color: "#66767B" }}>Cómo viene tu campo, indicador por indicador. Verde = bien · Amarillo = atención · Rojo = revisar.</p>
@@ -6609,7 +6609,7 @@ function SemaforoNegocio({ indicadores }) {
         {indicadores.map((ind, i) => {
           const c = COL[ind.estado] || COL.info;
           return (
-            <div key={i} className="rounded-2xl p-4" style={{ background: c.bg, border: "1px solid " + c.bd }}>
+            <div key={i} className=" p-4" style={{ borderRadius: 16, background: c.bg, border: "1px solid " + c.bd }}>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-lg">{ind.icon}</span>
@@ -9877,7 +9877,7 @@ function MiCampo({ onVolver, onSincronizar, cria, setCria, recria, setRecria, te
               />
               <div className="rounded-3xl p-5 max-w-lg" style={{ background: "#fff", border: "1px solid #E6EBE5" }}>
                 <div className="flex items-center gap-3 mb-1">
-                  <span className="w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0" style={{ background: "#EAF1F0" }}>🛟</span>
+                  <span className="w-11 h-11 flex items-center justify-center text-xl shrink-0" style={{ borderRadius: 16, background: "#EAF1F0" }}>🛟</span>
                   <div>
                     <p className="text-base font-bold tracking-tight" style={{ fontFamily: DISPLAY, color: "#163049" }}>Respaldo de datos</p>
                     <p className="text-xs" style={{ color: "#66767B" }}>Guardá una copia de todo tu campo, o restaurá una anterior.</p>
@@ -10498,7 +10498,7 @@ function CompraRecria({ onGuardar, onToast, onAgregarAlCampo }) {
                 ["Costo kg ganado", `$${fmt(calc.eficienciaKg)}`],
                 ["Sale estimado", calc.fechaSalidaStr],
               ].map(([l,v]) => (
-                <div key={l} className="bg-white/10 rounded-xl p-2 text-center">
+                <div key={l} className="p-2 text-center" style={{ borderRadius: 12, background: "rgba(255,255,255,0.12)" }}>
                   <p className="text-xs text-white/70">{l}</p>
                   <p className="font-black text-white text-sm">{v}</p>
                 </div>
@@ -11011,7 +11011,7 @@ function TropaEditorFields({ tropa, onSave, cats }) {
         <p className="text-xs text-slate-400 mt-1">{!isGainCat ? "0 = peso estable" : tropa.cat === "recria" ? "típico 0.5" : "típico 0.6"}</p>
       </div>
       {tropa.ultimoCobro && (
-        <div className="col-span-2 flex items-center justify-between gap-2 rounded-xl px-3 py-2" style={{ background: "#FCF6E3", border: "1px solid #EAD79A" }} onClick={e => e.stopPropagation()}>
+        <div className="col-span-2 flex items-center justify-between gap-2 px-3 py-2" style={{ borderRadius: 12, background: "#FCF6E3", border: "1px solid #EAD79A" }} onClick={e => e.stopPropagation()}>
           <div>
             <p className="text-xs font-bold" style={{ color: "#8A6D12" }}>🧾 Último cobro: {tropa.ultimoCobro}</p>
             <p className="text-[10px]" style={{ color: "#9A7B1A" }}>El devengado por cobrar cuenta desde esta fecha</p>
@@ -11079,6 +11079,8 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
   const [expandPag,    setExpandPag]    = useState(false);
   const [expandId,     setExpandId]     = useState(null);
   const [propCobro,    setPropCobro]    = useState(null);
+  const [pagoCtx,      setPagoCtx]      = useState(null);  // modal de pago: { modo: "cobro"|"anticipo", cobroId?, propietarioId }
+  const [aplicarSaldo, setAplicarSaldo] = useState(true);  // descontar el saldo a cuenta en el próximo cobro
 
   const tropas   = localPastaje?.tropas   ?? [];
   const periodos = localPastaje?.periodos ?? [];
@@ -11090,6 +11092,16 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
 
   const setTropas   = (fn) => updateLocal({ tropas:   typeof fn === "function" ? fn(tropas)   : fn });
   const setPeriodos = (fn) => updateLocal({ periodos: typeof fn === "function" ? fn(periodos) : fn });
+  // ── Cuenta del propietario: pagos a cuenta y saldos, guardados en kg de novillo ──
+  // kg > 0: a favor del cliente (pagó de más) · kg < 0: el cliente debe. Se aplica en el próximo cobro al índice de ese día.
+  const movsCuentaDe = (propId) => periodos
+    .filter(p => p.tipo === "cuenta" && String(p.propietarioId) === String(propId))
+    .sort((a, b) => (a.fecha === b.fecha ? a.id - b.id : (a.fecha > b.fecha ? 1 : -1)));
+  const saldoKgDe = (propId) => {
+    const v = Math.round(movsCuentaDe(propId).reduce((s, m) => s + (m.kg || 0), 0) * 10000) / 10000;
+    return Math.abs(v) < 0.005 ? 0 : v;   // residuos de redondeo = sin saldo
+  };
+  const fmtKg1 = (n) => (Math.round((n || 0) * 10) / 10).toLocaleString("es-AR", { maximumFractionDigits: 1 });
   const setPrecios  = (p)  => updateLocal({ precios:  { ...precios, ...p } });
   const setTerceros = (fn) => updateLocal({ terceros: typeof fn === "function" ? fn(terceros) : fn });
 
@@ -11154,7 +11166,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
     return kgQuedan + kgSalidos;
   };
   const kgTotalesHoy = tropas.reduce((s, t) => s + kgDevengados(t, null), 0);
-  const kgPendientes = periodos.filter(p => p.estado === "pendiente").reduce((s, p) => s + (p.kgTotal ?? 0), 0);
+  const kgPendientes = periodos.filter(p => p.tipo === "cobro-periodo" && p.estado === "pendiente").reduce((s, p) => s + (p.kgTotal ?? 0), 0);
   const totalCabPastaje = tropas.reduce((s, t) => s + (t.cabActual ?? t.cab), 0);
 
   // ── Fecha de inicio del próximo período (el ultimoCobro más antiguo) ──────
@@ -11202,15 +11214,15 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
 
     let d = new Date(dInicio);
     while (d < dFin) {
-      const m  = d.getMonth() + 1;           // 1-12
+      const m  = d.getUTCMonth() + 1;        // 1-12 (UTC: la fecha se parseó en UTC; en Argentina getMonth() corría el día 1 al mes anterior)
       const kg = kgDiaPorMes[m] ?? 0;
       if (kg > 0) {
-        const key = `${d.getFullYear()}-${String(m).padStart(2,"0")}`;
-        if (!acumMes[key]) acumMes[key] = { mes: m, anio: d.getFullYear(), label: MESES_LABELS[m-1], kgDia: kg, dias: 0, kgTotal: 0 };
+        const key = `${d.getUTCFullYear()}-${String(m).padStart(2,"0")}`;
+        if (!acumMes[key]) acumMes[key] = { mes: m, anio: d.getUTCFullYear(), label: MESES_LABELS[m-1], kgDia: kg, dias: 0, kgTotal: 0 };
         acumMes[key].dias++;
         acumMes[key].kgTotal += kg;
       }
-      d.setDate(d.getDate() + 1);
+      d.setUTCDate(d.getUTCDate() + 1);
     }
 
     const detallesMes = Object.values(acumMes);
@@ -11222,6 +11234,14 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
 
   const fmtN    = (n) => Math.round(n).toLocaleString("es-AR");
   const fmtPesos = (n) => "$" + Math.round(n).toLocaleString("es-AR");
+  // "1.500.000" / "1.500.000,50" / "1500000" / "$ 1,500,000" → número (el punto de miles argentino no es decimal)
+  const parseMontoAR = (str) => {
+    let t = String(str ?? "").trim().replace(/[$\s]/g, "");
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
+    else if (/^\d+(,\d+)?$/.test(t)) t = t.replace(",", ".");
+    else t = t.replace(/,/g, "");
+    return parseFloat(t) || 0;
+  };
   const fmtK1   = fmtPesos; // alias para no romper usos existentes
   const fmtFecha = (f) => {
     if (!f) return "—";
@@ -11603,6 +11623,89 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
             <button onClick={addLin} className="w-full py-2 rounded-xl border-2 border-dashed text-sm font-black" style={{ borderColor: "#9DBAB0", color: "#163D44", background: "#fff" }}>+ Agregar salida</button>
           )}
           <p className="text-[11px] leading-relaxed" style={{ color: "#8A9A9E" }}>Cada salida descuenta las cabezas de su tropa y guarda los días que estuvieron, para que el próximo cobro los prorratee bien aunque salgan a mitad de período.</p>
+        </div>
+      </ModalWrapper>
+    );
+  };
+
+  // Pago de un cobro (con monto real recibido) o pago a cuenta suelto.
+  // La diferencia se guarda en kg de novillo al índice del día del pago.
+  const ModalPagoCuenta = ({ ctx, onClose }) => {
+    const cobro  = ctx?.modo === "cobro" ? periodos.find(p => p.id === ctx.cobroId) : null;
+    const aPagar = cobro ? Math.round(cobro.aPagar ?? cobro.totalPesos ?? cobro.pesos ?? 0) : 0;
+    const propId = (cobro ? (cobro.propietarioId ?? ctx.propietarioId) : ctx?.propietarioId) ?? terceros[0]?.id;
+    const prop   = terceros.find(t => String(t.id) === String(propId));
+    const [monto,  setMonto]  = useState(cobro ? String(aPagar) : "");
+    const [fecha,  setFecha]  = useState(hoy);
+    const [indice, setIndice] = useState(String(Math.round(precioNov || 0)));
+    const [nota,   setNota]   = useState("");
+    const m    = Math.round(parseFloat(monto) || 0);
+    const idx  = parseFloat(indice) || 0;
+    const diff = cobro ? m - aPagar : m;                 // + a favor del cliente · − el cliente debe
+    const kgDiff = idx > 0 ? Math.round((diff / idx) * 10000) / 10000 : 0;   // 4 decimales: al mismo índice vuelve el monto exacto
+    const guardar = () => {
+      if (idx <= 0) { toast("Poné el índice novillo del día del pago", "warn"); return; }
+      if (!cobro && m <= 0) { toast("Poné el monto que te pagaron", "warn"); return; }
+      const mov = Math.abs(diff) >= 1 ? {
+        id: Date.now(), tipo: "cuenta", subtipo: diff > 0 ? "credito" : "deuda",
+        propietarioId: propId, fecha, pesos: diff, indice: idx, kg: kgDiff,
+        cobroId: cobro ? cobro.id : null,
+        nota: cobro
+          ? (diff > 0 ? "Pagó de más en el cobro al " : "Pagó de menos en el cobro al ") + fmtFecha(cobro.fechaHasta)
+          : (nota.trim() || "Pago a cuenta"),
+      } : null;
+      // Una sola escritura: marcar el cobro y agregar el movimiento juntos
+      setPeriodos(prev => [
+        ...prev.map(p => (cobro && p.id === cobro.id) ? { ...p, estado: "pagado", fechaPago: fecha, montoPagado: m } : p),
+        ...(mov ? [mov] : []),
+      ]);
+      toast(cobro
+        ? (mov ? (diff > 0 ? "✅ Cobrado · quedan " + fmtKg1(kgDiff) + " kg nov a cuenta" : "✅ Cobrado · quedan " + fmtKg1(-kgDiff) + " kg nov adeudados") : "✅ Cobro marcado como pagado")
+        : "✅ Pago a cuenta: " + fmtPesos(m) + " = " + fmtKg1(kgDiff) + " kg nov", "success");
+      onClose();
+    };
+    const inp = "mt-1 w-full border-2 border-slate-200 rounded-xl px-3 py-2 focus:outline-none";
+    return (
+      <ModalWrapper titulo={cobro ? "Registrar cobro" : "Pago a cuenta"} onClose={onClose} onGuardar={guardar}>
+        <div className="space-y-3">
+          {prop && <p className="text-sm text-slate-500">Propietario: <b className="text-slate-800">{prop.nombre}</b></p>}
+          {cobro && (
+            <div style={{ borderRadius: 12, background: "#F4F7F3", border: "1px solid #E6EBE5", padding: 12 }}>
+              <p className="text-xs text-slate-500">A pagar en este cobro (corte {fmtFecha(cobro.fechaHasta)})</p>
+              <p className="text-xl font-black text-slate-800">{fmtPesos(aPagar)}</p>
+            </div>
+          )}
+          <div>
+            <label className="text-xs font-bold text-slate-500">{cobro ? "¿Cuánto te pagó?" : "Monto que te dejó a cuenta"}</label>
+            <input type="number" min="0" inputMode="numeric" value={monto} onChange={e => setMonto(e.target.value)} className={inp + " text-lg font-black"} />
+          </div>
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="text-xs font-bold text-slate-500">Fecha del pago</label>
+              <input type="date" value={fecha} onChange={e => setFecha(e.target.value)} className={inp + " text-sm"} />
+            </div>
+            <div>
+              <label className="text-xs font-bold text-slate-500">Índice novillo ese día ($/kg)</label>
+              <input type="number" min="0" inputMode="decimal" value={indice} onChange={e => setIndice(e.target.value)} className={inp + " text-sm font-bold"} />
+            </div>
+          </div>
+          {!cobro && (
+            <div>
+              <label className="text-xs font-bold text-slate-500">Nota (opcional)</label>
+              <input type="text" value={nota} onChange={e => setNota(e.target.value)} placeholder="Ej: excedente del pago de noviembre" className={inp + " text-sm"} />
+            </div>
+          )}
+          {Math.abs(diff) >= 1 && idx > 0 && (
+            <div style={{ borderRadius: 12, padding: 12, background: diff > 0 ? "#E9F4EC" : "#FBEAEA", border: "1px solid " + (diff > 0 ? "#9FD4AC" : "#E7A9A9") }}>
+              {diff > 0 ? (
+                <p className="text-sm font-bold" style={{ color: "#1F7A3D" }}>Quedan {fmtPesos(diff)} a cuenta = {fmtKg1(kgDiff)} kg de novillo (a ${fmtN(idx)}/kg). Se le descuentan en el próximo cobro, al índice de ese día.</p>
+              ) : (
+                <p className="text-sm font-bold" style={{ color: "#C23B3B" }}>Faltan {fmtPesos(-diff)} = {fmtKg1(-kgDiff)} kg de novillo adeudados (a ${fmtN(idx)}/kg). Se suman al próximo cobro.</p>
+              )}
+            </div>
+          )}
+          {cobro && Math.abs(diff) < 1 && <p className="text-sm text-slate-500">Pago justo: no queda saldo a cuenta.</p>}
+          <p className="text-[11px] text-slate-400">Usá el índice del día en que te pagaron. Por defecto aparece el que tenés cargado hoy en la configuración de cobro.</p>
         </div>
       </ModalWrapper>
     );
@@ -12058,7 +12161,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                 {ev.tipo === "egreso" && (
                   <div className="mt-1.5 flex gap-3 text-xs">
                     <span className="text-emerald-700 font-bold">{fmtN(ev.kgDevengados)} kg nov</span>
-                    <span className="text-slate-500">${fmtK1(ev.pesosDevengados)} · {ev.diasEstadia} días</span>
+                    <span className="text-slate-500">{fmtK1(ev.pesosDevengados)} · {ev.diasEstadia} días</span>
                   </div>
                 )}
                 {ev.obs && <p className="text-xs text-slate-400 italic mt-1">{ev.obs}</p>}
@@ -12088,9 +12191,11 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
 
     const calcLiquidacion = (fHasta) => {
       return tropasDelProp.map(tropa => {
-        // Si fechaIngreso es >= fHasta (dato corrupto), usar fechaDesdeAuto
-        const rawDesde = tropa.ultimoCobro || tropa.fechaIngreso || fechaDesdeAuto;
-        const desde = rawDesde >= fHasta ? fechaDesdeAuto : rawDesde;
+        // Devenga desde el último corte (o el ingreso). Si esa fecha es igual o posterior al corte,
+        // la tropa no tiene días en este período: ya se cobró hasta acá o entró después.
+        // (Antes se reemplazaba por la fecha más antigua del campo y se volvía a cobrar el período.)
+        const desde = tropa.ultimoCobro || tropa.fechaIngreso || fechaDesdeAuto;
+        const enPeriodo = desde < fHasta;
         const kgMes = precios[tropa.cat] ?? 6;
         const cabActual = tropa.cabActual ?? tropa.cab;
         const tramosEgreso = tropa.tramosEgreso || [];
@@ -12125,6 +12230,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
           cabActual,
           desde,
           hasta: fHasta,
+          enPeriodo,
           diasTotalesPeriodo,
           tramosEnPeriodo,
           kgTramos: Math.round(kgTramos * 10) / 10,
@@ -12142,10 +12248,13 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
           // total general = pastaje + suplemento
           totalPesos: Math.round(kgTotal * precioNov) + Math.round(pesosSup),
         };
-      }).filter(l => l.cabActual > 0 || l.kgTotal > 0 || l.kgSup > 0);
+      }).filter(l => l.enPeriodo && (l.cabActual > 0 || l.kgTotal > 0 || l.kgSup > 0));
     };
 
     const preview       = calcLiquidacion(fechaHastaEfectiva);
+    // Tropas con animales que NO entran en este corte (ya cobradas hasta esta fecha o ingresadas después)
+    const fueraDelCorte = tropasDelProp.filter(t =>
+      (t.cabActual ?? t.cab) > 0 && (t.ultimoCobro || t.fechaIngreso || fechaDesdeAuto) >= fechaHastaEfectiva);
     // Agrupa las líneas de la liquidación por grupo de cobro (Vacas, Terneros/as, Toros)
     const agruparPorCat = (arr) => {
       const map = {};
@@ -12201,6 +12310,18 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
     const pesosPreview  = preview.reduce((s, l) => s + l.pesos, 0);
     const supPreview    = preview.reduce((s, l) => s + l.pesosSup, 0);
     const totalPreview  = pesosPreview + supPreview;
+    // Saldo a cuenta del propietario: crédito se descuenta (hasta cubrir el total), deuda se suma entera.
+    const saldoKgProp = saldoKgDe(propCobroActivo);
+    let ajusteKg = 0, ajustePesos = 0;
+    if (aplicarSaldo && saldoKgProp !== 0 && totalPreview > 0 && precioNov > 0) {
+      if (saldoKgProp > 0) {
+        const valor = saldoKgProp * precioNov;
+        if (valor >= totalPreview) { ajustePesos = Math.round(totalPreview); ajusteKg = totalPreview / precioNov; }
+        else { ajustePesos = Math.round(valor); ajusteKg = saldoKgProp; }
+      } else { ajusteKg = saldoKgProp; ajustePesos = Math.round(saldoKgProp * precioNov); }
+    }
+    const aPagarPreview  = Math.round(totalPreview - ajustePesos);
+    const saldoKgDespues = Math.round((saldoKgProp - ajusteKg) * 100) / 100;
 
     // Cobros ya cerrados — filtrados por propietario
     // eslint-disable-next-line eqeqeq
@@ -12209,6 +12330,8 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
     const pagados    = cobrados.filter(p => p.estado === "pagado");
     const kgPend = pendientes.reduce((s, p) => s + (p.kgTotal ?? 0), 0);
     const kgPag  = pagados.reduce((s, p) => s + (p.kgTotal ?? 0), 0);
+    const pesosPend = pendientes.reduce((s, p) => s + (p.aPagar ?? p.totalPesos ?? p.pesos ?? 0), 0);   // lo que falta cobrar (ya con saldo a cuenta)
+    const pesosPag  = pagados.reduce((s, p) => s + (p.totalPesos ?? p.pesos ?? 0), 0);                   // valor del pastaje ya cobrado
 
     const confirmarLiquidacion = () => {
       if (preview.length === 0) { toast("No hay kg a liquidar en este período", "warn"); return; }
@@ -12231,7 +12354,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
       const nuevoCobro = {
         id: Date.now(), tipo: "cobro-periodo", anoGanadero,
         propietarioId: propCobroActivo,
-        modo: modoCobro, fechaDesde: fechaDesdeAuto, fechaHasta: fechaHastaEfectiva,
+        modo: modoCobro, fechaDesde: preview.reduce((m, l) => (!m || (l.desde && l.desde < m) ? l.desde : m), null) || fechaDesdeAuto, fechaHasta: fechaHastaEfectiva,
         lineas: previewPorCat,
         kgTotal: Math.round(kgPreview * 10) / 10,
         precioNov, pesos: pesosPreview,
@@ -12242,15 +12365,18 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         estado: "pendiente",
         fechaCreacion: hoy,
         tropasSnapshot,
+        aPagar: aPagarPreview,
+        cuenta: ajusteKg ? { saldoKgAntes: saldoKgProp, kgAplicados: Math.round(ajusteKg * 10000) / 10000, pesosAplicados: ajustePesos, indice: precioNov, saldoKgDespues } : null,
       };
-      setPeriodos(prev => [...prev, nuevoCobro]);
-      // Actualizar ultimoCobro en cada tropa: guardar el día SIGUIENTE al corte
-      // para que el próximo período arranque desde ahí sin solapar el último día
-      const fechaSiguiente = (() => {
-        const [y, m, d] = fechaHastaEfectiva.split("-").map(Number);
-        const dt = new Date(y, m - 1, d + 1);
-        return dt.toISOString().slice(0, 10);
-      })();
+      setPeriodos(prev => [...prev, nuevoCobro, ...(ajusteKg ? [{
+        id: nuevoCobro.id + 1, tipo: "cuenta", subtipo: "aplicado", propietarioId: propCobroActivo, fecha: hoy,
+        kg: -Math.round(ajusteKg * 10000) / 10000, pesos: -ajustePesos, indice: precioNov, cobroId: nuevoCobro.id,
+        nota: (ajusteKg > 0 ? "Descontado en el cobro al " : "Sumado al cobro al ") + fmtFecha(fechaHastaEfectiva),
+      }] : [])]);
+      // Actualizar ultimoCobro en cada tropa = la fecha de corte. diasEntre no cuenta el día de corte,
+      // así que el próximo período arranca ese mismo día: los períodos se encadenan sin perder ni repetir días
+      // (antes se guardaba el día siguiente y se perdía un día de pastaje en cada cobro).
+      const fechaSiguiente = fechaHastaEfectiva;
       setTropas(prev => prev.map(t => {
         const linea = preview.find(l => l.tropaId === t.id);
         if (!linea) return t;
@@ -12261,15 +12387,29 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         };
       }));
       setShowLiquidar(false);
-      toast(`✅ Liquidación: ${fmtN(Math.round(kgPreview))} kg pastaje + ${fmtPesos(supPreview)} suplemento = ${fmtPesos(totalPreview)} total`, "success");
+      toast(`✅ Liquidación: ${fmtN(Math.round(kgPreview))} kg pastaje + ${fmtPesos(supPreview)} suplemento = ${fmtPesos(totalPreview)} total${ajustePesos ? " · a pagar " + fmtPesos(aPagarPreview) : ""}`, "success");
     };
 
     // Anular un cobro: restaura el devengado de las tropas al estado anterior y lo elimina.
     const anularCobro = (c) => {
-      setTropas(prev => prev.map(t => {
-        const snap = c.tropasSnapshot?.find(s => String(s.id) === String(t.id));
-        if (snap) {
-          return { ...t, ultimoCobro: snap.ultimoCobroPrev ?? null, tramosEgreso: snap.tramosEgresoPrev ?? (t.tramosEgreso || []) };
+      // Un cobro anterior cargado a mano nunca tocó las tropas: anularlo solo borra el registro
+      if (!c.manual) setTropas(prev => prev.map(t => {
+        if (Array.isArray(c.tropasSnapshot)) {
+          const snap = c.tropasSnapshot.find(s => String(s.id) === String(t.id));
+          if (!snap) return t;                       // tropa que no estaba en ese cobro: no se toca
+          const prevDesde = snap.ultimoCobroPrev ?? null;
+          const base = prevDesde || t.fechaIngreso;
+          const kgMes = precios[t.cat] ?? 6;
+          const clave = (te) => [te.fecha, te.cab, te.motivo, te.kgTramo, te.desdeCorte].join("|");
+          const enSnap = new Set((snap.tramosEgresoPrev || []).map(clave));
+          // Salidas cargadas DESPUÉS del cobro: se calcularon desde ese corte. Al anularlo, sus días
+          // tienen que contar desde el corte anterior → se recalculan (si no, se perdían o se borraban).
+          const nuevos = (t.tramosEgreso || []).filter(te => !enSnap.has(clave(te))).map(te => {
+            if (!base || te.desdeCorte !== t.ultimoCobro) return te;
+            const dias = diasEntre(base, te.fecha);
+            return { ...te, desdeCorte: base, dias, kgTramo: Math.round((te.cab || 0) * kgMes * (dias / 30) * 10) / 10 };
+          });
+          return { ...t, ultimoCobro: prevDesde, tramosEgreso: [...(snap.tramosEgresoPrev || []), ...nuevos] };
         }
         const esDelCobro = c.propietarioId ? dueñoDe(t) === c.propietarioId : true;
         if (esDelCobro && c.fechaDesde && (!t.ultimoCobro || t.ultimoCobro >= c.fechaDesde)) {
@@ -12278,7 +12418,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         }
         return t;
       }));
-      setPeriodos(prev => prev.filter(p => p.id !== c.id));
+      setPeriodos(prev => prev.filter(p => p.id !== c.id && !(p.tipo === "cuenta" && p.cobroId === c.id)));
       toast("Cobro anulado — devengado restaurado", "success");
     };
 
@@ -12299,17 +12439,18 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
       const supDet = cobro.supDetalle;
       const extraDias = lineas.reduce((s, l) => s + ((l.diasDetalle || []).length > 1 ? 16 + l.diasDetalle.reduce((a, d) => a + 17 + ((d.nombres || []).length > 1 ? d.nombres.length * 14 : 0), 0) : 0), 0);
       const egs = cobro.egresos || [];
-      const H = 320 + lineas.length * 72 + extraDias + (tieneSuplemento ? 160 : 120) + (supDet ? 70 + supDet.meses.length * 26 : 0) + (egs.length ? 80 + egs.length * 36 : 0);
+      const H = 320 + lineas.length * 72 + extraDias + (tieneSuplemento ? 160 : 120) + (supDet ? 70 + supDet.meses.length * 26 : 0) + (egs.length ? 80 + egs.length * 36 : 0) + (cobro.cuenta && Math.abs(cobro.cuenta.kgAplicados || 0) > 0 ? 96 + ((cobro.cuenta.saldoKgDespues || 0) > 0.01 ? 22 : 0) : 0);
       const SCALE = 3; // alta resolución: se comparte sin pixelarse
       canvas.width = W * SCALE; canvas.height = H * SCALE;
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
       const ctx = canvas.getContext("2d");
       ctx.scale(SCALE, SCALE);
 
+      let canvasFinal = null;   // la imagen recortada a lo que realmente se dibujó
       const doDownload = () => {
         const link = document.createElement("a");
         link.download = `pastaje_${cobro.fechaHasta}.png`;
-        link.href = canvas.toDataURL("image/png");
+        link.href = (canvasFinal || canvas).toDataURL("image/png");
         link.click();
         toast("📥 Imagen descargada", "success");
       };
@@ -12559,6 +12700,36 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
           ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
         }
 
+        // ── Saldo a cuenta aplicado (kg de novillo al índice del cobro) ──
+        const cta = cobro.cuenta && Math.abs(cobro.cuenta.kgAplicados || 0) > 0 ? cobro.cuenta : null;
+        if (cta) {
+          const credito = cta.kgAplicados > 0;
+          const queda = (cta.saldoKgDespues || 0) > 0.01;
+          const boxH = 96 + (queda ? 22 : 0);
+          ctx.fillStyle = credito ? "#ECF6EF" : "#FBEAEA";
+          ctx.fillRect(0, y, W, boxH);
+          ctx.fillStyle = credito ? "#1F7A3D" : "#C23B3B";
+          ctx.font = "bold 13px system-ui, sans-serif";
+          ctx.fillText(credito ? "💵 PAGO A CUENTA DEL CLIENTE" : "⚠ SALDO ADEUDADO DEL PERÍODO ANTERIOR", padding, y + 26);
+          ctx.fillStyle = "#3D4E52";
+          ctx.font = "13px system-ui, sans-serif";
+          ctx.fillText("Total del período", padding + 8, y + 52);
+          ctx.fillText((credito ? "− Se descuentan " : "+ Se suman ") + fmtKg1(Math.abs(cta.kgAplicados)) + " kg nov × $" + fmtN(cta.indice) + "/kg", padding + 8, y + 76);
+          ctx.textAlign = "right";
+          ctx.font = "bold 13px system-ui, sans-serif";
+          ctx.fillStyle = "#163049";
+          ctx.fillText(fmtPesos(cobro.totalPesos ?? cobro.pesos), W - padding, y + 52);
+          ctx.fillStyle = credito ? "#1F7A3D" : "#C23B3B";
+          ctx.fillText((credito ? "−" : "+") + fmtPesos(Math.abs(cta.pesosAplicados)), W - padding, y + 76);
+          ctx.textAlign = "left";
+          if (queda) {
+            ctx.fillStyle = "#5A6B6E";
+            ctx.font = "italic 11px system-ui, sans-serif";
+            ctx.fillText("Queda a cuenta para el próximo cobro: " + fmtKg1(cta.saldoKgDespues) + " kg nov", padding + 8, y + 100);
+          }
+          y += boxH;
+        }
+
         const totalH = tieneSuplemento ? 90 : 72;
         const grad = ctx.createLinearGradient(0, y, W, y);
         grad.addColorStop(0, "#163D44");
@@ -12573,7 +12744,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
 
         ctx.fillStyle = "#9FC4C2";
         ctx.font = "bold 12px system-ui, sans-serif";
-        ctx.fillText("TOTAL PERÍODO", padding, y + 22);
+        ctx.fillText(cta ? "A PAGAR" : "TOTAL PERÍODO", padding, y + 22);
 
         ctx.fillStyle = "#BCD2D2";
         ctx.font = "16px system-ui, sans-serif";
@@ -12589,13 +12760,20 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         ctx.textAlign = "right";
         ctx.font = "700 34px 'Space Grotesk', system-ui, sans-serif";
         ctx.fillStyle = "#5BD67C";
-        ctx.fillText(fmtPesos(cobro.totalPesos ?? cobro.pesos), W - padding, y + (tieneSuplemento ? 52 : 46));
+        ctx.fillText(fmtPesos(cta ? (cobro.aPagar ?? cobro.totalPesos ?? cobro.pesos) : (cobro.totalPesos ?? cobro.pesos)), W - padding, y + (tieneSuplemento ? 52 : 46));
         ctx.textAlign = "left";
 
-        // ── Footer ────────────────────────────────────────────────────────
+        // ── Footer + recorte: H es una estimación por arriba; se corta el sobrante para no dejar un hueco al pie ──
+        const altoUsado = Math.min(H, Math.ceil(y + totalH + 30));
         ctx.fillStyle = "#9AA7A0";
         ctx.font = "11px system-ui, sans-serif";
-        ctx.fillText("SoyPekun · Gestión Ganadera Profesional · soypekun.vercel.app", padding, H - 12);
+        ctx.fillText("SoyPekun · Gestión Ganadera Profesional · soypekun.vercel.app", padding, altoUsado - 10);
+        if (altoUsado < H) {
+          const recorte = document.createElement("canvas");
+          recorte.width = W * SCALE; recorte.height = altoUsado * SCALE;
+          recorte.getContext("2d").drawImage(canvas, 0, 0, W * SCALE, altoUsado * SCALE, 0, 0, W * SCALE, altoUsado * SCALE);
+          canvasFinal = recorte;
+        }
 
         doDownload();
       };
@@ -12624,10 +12802,13 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                 </div>
                 <p className="text-xs text-slate-500">{fmtFecha(c.fechaDesde)} → {fmtFecha(c.fechaHasta)}</p>
                 <p className="text-xs text-slate-400 mt-0.5">{(c.lineas || []).reduce((s, l) => s + (l.nTropas || 1), 0)} tropas{(c.egresos || []).length ? " · " + c.egresos.reduce((s, e) => s + (e.cab || 0), 0) + " cab salieron" : ""} · nov ${fmtN(c.precioNov)}/kg</p>
-                {c.estado === "pagado" && c.fechaPago && <p className="text-xs text-emerald-600 mt-0.5">pagado {fmtFecha(c.fechaPago)}</p>}
+                {c.estado === "pagado" && c.fechaPago && <p className="text-xs text-emerald-600 mt-0.5">pagado {fmtFecha(c.fechaPago)}{c.montoPagado != null ? " · recibido " + fmtPesos(c.montoPagado) : ""}</p>}
               </div>
               <div className="text-right shrink-0">
-                <p className="font-black text-slate-800 text-xl">{fmtPesos(c.totalPesos ?? c.pesos)}</p>
+                <p className="font-black text-slate-800 text-xl">{fmtPesos(c.aPagar ?? c.totalPesos ?? c.pesos)}</p>
+                {c.cuenta && Math.abs(c.cuenta.kgAplicados || 0) > 0 && (
+                  <p className="text-[11px] font-bold" style={{ color: c.cuenta.kgAplicados > 0 ? "#1F7A3D" : "#C23B3B" }}>{c.cuenta.kgAplicados > 0 ? "a cuenta −" : "deuda ant. +"}{fmtPesos(Math.abs(c.cuenta.pesosAplicados))} · total {fmtPesos(c.totalPesos)}</p>
+                )}
                 <p className="text-xs text-slate-400">{fmtN(c.kgTotal)} kg pastaje</p>
                 {c.pesosSup > 0 && <p className="text-xs text-amber-600 font-bold">+ {fmtPesos(c.pesosSup)} sup.</p>}
               </div>
@@ -12642,13 +12823,21 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                 📥 Imagen
               </button>
               {c.estado === "pendiente" && (
-                <button onClick={() => marcarPagado(c.id)}
+                <button onClick={() => { setPagoCtx({ modo: "cobro", cobroId: c.id, propietarioId: c.propietarioId ?? propCobroActivo }); setModal("pago"); }}
                   className="flex-1 text-xs font-black py-1.5 rounded-xl bg-emerald-500 text-white hover:bg-emerald-600 transition-all active:scale-95">
                   Marcar cobrado ✓
                 </button>
               )}
               <button onClick={() => {
-                if (!window.confirm("¿Anular este cobro?\n\nSe elimina el cobro Y se restaura el devengado (kg por cobrar) de las tropas al estado que tenían antes de generarlo.")) return;
+                if (!c.manual) {
+                  const duenoC = c.propietarioId ?? terceros[0]?.id;
+                  const posterior = periodos.find(p => p.tipo === "cobro-periodo" && !p.manual && p.id !== c.id
+                    && String(p.propietarioId ?? terceros[0]?.id) === String(duenoC)
+                    && ((p.fechaHasta || "") > (c.fechaHasta || "") || ((p.fechaHasta || "") === (c.fechaHasta || "") && p.id > c.id)));
+                  if (posterior) { toast("Primero anulá el cobro más reciente (corte al " + fmtFecha(posterior.fechaHasta) + "). Se anulan del último al primero para no cobrar dos veces el mismo período.", "warn"); return; }
+                }
+                const tieneCta = periodos.some(p => p.tipo === "cuenta" && p.cobroId === c.id);
+                if (!window.confirm("¿Anular este cobro?\n\nSe elimina el cobro Y se restaura el devengado (kg por cobrar) de las tropas al estado que tenían antes de generarlo." + (tieneCta ? "\n\nCuenta del cliente: se deshacen los movimientos de este cobro (el saldo que se había descontado vuelve a quedar a cuenta" + (c.estado === "pagado" ? " y se borra lo que registraste al cobrarlo" : "") + ")." : ""))) return;
                 anularCobro(c);
               }}
                 className="px-3 text-xs font-black py-1.5 rounded-xl bg-red-50 border border-red-200 text-red-600 hover:bg-red-100 transition-all active:scale-95">
@@ -12715,7 +12904,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                 );
               })}
               {(c.egresos || []).length > 0 && (
-                <div className="rounded-xl p-2.5 mt-1" style={{ background: "#FFF4EC", border: "1px solid #F5C9A4" }}>
+                <div className=" p-2.5 mt-1" style={{ borderRadius: 12, background: "#FFF4EC", border: "1px solid #F5C9A4" }}>
                   <p className="text-xs font-black uppercase tracking-wider mb-1" style={{ color: "#B45309" }}>
                     🚚 Salieron en el período · {c.egresos.reduce((s, e) => s + (e.cab || 0), 0)} cab · {fmtN(c.egresos.reduce((s, e) => s + (e.kg || 0), 0))} kg
                   </p>
@@ -12761,6 +12950,43 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
             })()}
           </div>
         )}
+        {propCobroActivo != null && (() => {
+          const movs = movsCuentaDe(propCobroActivo);
+          const s = saldoKgDe(propCobroActivo);
+          const ver = movs.slice().reverse();
+          return (
+            <div className="bg-white rounded-2xl border-2 border-slate-200 p-4">
+              <div className="flex items-start justify-between gap-3 flex-wrap">
+                <div className="flex-1" style={{ minWidth: 200 }}>
+                  <p className="text-xs font-black uppercase tracking-widest text-slate-500">💵 Cuenta del propietario</p>
+                  {s > 0 && <p className="text-lg font-black mt-1" style={{ color: "#1F7A3D" }}>A favor del cliente: {fmtKg1(s)} kg nov</p>}
+                  {s < 0 && <p className="text-lg font-black mt-1" style={{ color: "#C23B3B" }}>El cliente debe: {fmtKg1(-s)} kg nov</p>}
+                  {s === 0 && <p className="text-sm font-bold text-slate-400 mt-1">Sin saldo a cuenta</p>}
+                  {s !== 0 && <p className="text-xs text-slate-500 mt-0.5">≈ {fmtPesos(Math.abs(s) * precioNov)} al índice de hoy (${fmtN(precioNov)}/kg) · {s > 0 ? "se descuenta" : "se suma"} en el próximo cobro</p>}
+                </div>
+                <button onClick={() => { setPagoCtx({ modo: "anticipo", propietarioId: propCobroActivo }); setModal("pago"); }}
+                  className="text-xs font-black px-3 py-2 shrink-0" style={{ borderRadius: 12, background: "#163D44", color: "#fff" }}>
+                  💵 Registrar pago a cuenta
+                </button>
+              </div>
+              {ver.length > 0 && (
+                <div className="mt-3 pt-2 space-y-1" style={{ borderTop: "1px solid #EEF2EE" }}>
+                  {ver.map(m => (
+                    <div key={m.id} className="flex items-center gap-2 text-xs">
+                      <span className="text-slate-400 shrink-0" style={{ minWidth: 62 }}>{fmtFecha(m.fecha)}</span>
+                      <span className="flex-1 text-slate-600 truncate">{m.nota}{m.indice ? " · $" + fmtN(m.indice) + "/kg" : ""}</span>
+                      <span className="font-black shrink-0" style={{ color: m.kg >= 0 ? "#1F7A3D" : "#C23B3B" }}>{m.kg >= 0 ? "+" : "−"}{fmtKg1(Math.abs(m.kg))} kg</span>
+                      <span className="text-slate-400 shrink-0" style={{ minWidth: 84, textAlign: "right" }}>{fmtPesos(Math.abs(m.pesos || 0))}</span>
+                      {m.subtipo !== "aplicado"
+                        ? <button onClick={() => { if (window.confirm("¿Borrar este movimiento de la cuenta?")) setPeriodos(prev => prev.filter(p => p.id !== m.id)); }} className="text-slate-300 hover:text-red-500 font-black px-1 shrink-0" title="Borrar">✕</button>
+                        : <span className="px-1 shrink-0 text-slate-300" title="Para deshacerlo, anulá ese cobro">🔒</span>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })()}
         <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 space-y-4">
           <p className="text-xs font-black uppercase tracking-widest text-slate-500">Configuración de cobro</p>
           {/* Precio novillo — input libre con botones long-press */}
@@ -12806,12 +13032,12 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
           <div className="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 text-center">
             <p className="text-xs font-black uppercase tracking-widest text-amber-700 mb-1">Por cobrar</p>
             <p className="text-2xl font-black text-amber-800">{fmtN(Math.round(kgPend))} kg</p>
-            <p className="text-sm text-amber-600">${fmtK1(kgPend * precioNov)}</p>
+            <p className="text-sm text-amber-600">{fmtPesos(pesosPend)}</p>
           </div>
           <div className="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 text-center">
             <p className="text-xs font-black uppercase tracking-widest text-emerald-700 mb-1">Cobrado</p>
             <p className="text-2xl font-black text-emerald-800">{fmtN(Math.round(kgPag))} kg</p>
-            <p className="text-sm text-emerald-600">${fmtK1(kgPag * precioNov)}</p>
+            <p className="text-sm text-emerald-600">{fmtPesos(pesosPag)}</p>
           </div>
         </div>
 
@@ -12851,6 +13077,16 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                 </div>
               </div>
             </div>
+
+            {/* Tropas que no entran en este corte: evita cobrar dos veces el mismo período */}
+            {fueraDelCorte.length > 0 && (
+              <div className="px-3 py-2 text-xs" style={{ borderRadius: 12, background: "#F4F7F3", border: "1px solid #E6EBE5", color: "#5A6B6E" }}>
+                <p className="font-black mb-0.5">No entran en este corte ({fueraDelCorte.reduce((s, t) => s + (t.cabActual ?? t.cab), 0)} cab):</p>
+                {fueraDelCorte.map(t => (
+                  <p key={t.id}>• {t.origen || "Tropa"} ({t.cabActual ?? t.cab} cab) — {t.ultimoCobro ? "ya cobrada: devenga desde el " + fmtFecha(t.ultimoCobro) : "ingresó el " + fmtFecha(t.fechaIngreso) + ", después del corte"}</p>
+                ))}
+              </div>
+            )}
 
             {/* Preview de la liquidación */}
             {preview.length > 0 ? (
@@ -12896,7 +13132,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                   );
                 })}
                 {egresosPreview.length > 0 && (
-                  <div className="rounded-xl p-3" style={{ background: "#FFF4EC", border: "1px solid #F5C9A4" }}>
+                  <div className=" p-3" style={{ borderRadius: 12, background: "#FFF4EC", border: "1px solid #F5C9A4" }}>
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <p className="text-xs font-black uppercase tracking-wider" style={{ color: "#B45309" }}>🚚 Animales que salieron en el período</p>
                       <p className="text-xs font-black shrink-0" style={{ color: "#B45309" }}>{egCab} cab · {fmtN(egKg)} kg</p>
@@ -12914,6 +13150,19 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                     <p className="text-[10px] mt-1.5" style={{ color: "#A07850" }}>Estos kg ya están sumados en el total de cada categoría. Se cobran los días que los animales estuvieron en el campo.</p>
                   </div>
                 )}
+                {saldoKgProp !== 0 && (
+                  <div style={{ borderRadius: 12, padding: 12, background: saldoKgProp > 0 ? "#E9F4EC" : "#FBEAEA", border: "1px solid " + (saldoKgProp > 0 ? "#9FD4AC" : "#E7A9A9") }}>
+                    <label className="flex items-center gap-2 text-sm font-bold cursor-pointer" style={{ color: saldoKgProp > 0 ? "#1F7A3D" : "#C23B3B" }}>
+                      <input type="checkbox" checked={aplicarSaldo} onChange={e => setAplicarSaldo(e.target.checked)} style={{ width: 18, height: 18, accentColor: "#163D44", flexShrink: 0 }} />
+                      {saldoKgProp > 0 ? "Descontar el saldo a cuenta del cliente" : "Sumar el saldo que adeuda el cliente"} ({fmtKg1(Math.abs(saldoKgProp))} kg nov)
+                    </label>
+                    <p className="text-xs mt-1" style={{ color: "#5A6B6E" }}>
+                      {aplicarSaldo
+                        ? fmtKg1(Math.abs(ajusteKg)) + " kg × $" + fmtN(precioNov) + "/kg (índice de hoy) = " + fmtPesos(Math.abs(ajustePesos)) + (saldoKgDespues > 0.01 ? " · quedan " + fmtKg1(saldoKgDespues) + " kg a cuenta" : "")
+                        : "No se aplica en este cobro: el saldo queda para más adelante."}
+                    </p>
+                  </div>
+                )}
                 {/* Total */}
                 <div className="bg-slate-800 text-white rounded-2xl p-4 space-y-2">
                   <div className="flex items-center justify-between">
@@ -12925,13 +13174,26 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                       <p className="text-2xl font-black">{fmtPesos(totalPreview)}</p>
                     </div>
                   </div>
+                  {ajustePesos !== 0 && (
+                    <div className="pt-2 space-y-1" style={{ borderTop: "1px solid rgba(255,255,255,0.2)" }}>
+                      <div className="flex items-center justify-between gap-2 text-sm">
+                        <span style={{ color: ajustePesos > 0 ? "#9FE0B0" : "#F5B4B4" }}>{ajustePesos > 0 ? "− Pago a cuenta" : "+ Saldo adeudado"} ({fmtKg1(Math.abs(ajusteKg))} kg × ${fmtN(precioNov)})</span>
+                        <span className="font-black shrink-0" style={{ color: ajustePesos > 0 ? "#9FE0B0" : "#F5B4B4" }}>{ajustePesos > 0 ? "−" : "+"}{fmtPesos(Math.abs(ajustePesos))}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-black uppercase tracking-widest text-white/80">A pagar</span>
+                        <span className="text-2xl font-black" style={{ color: "#5BD67C" }}>{fmtPesos(aPagarPreview)}</span>
+                      </div>
+                      {saldoKgDespues > 0.01 && <p className="text-[11px] text-white/60">Queda a cuenta para el próximo cobro: {fmtKg1(saldoKgDespues)} kg nov</p>}
+                    </div>
+                  )}
                   <div className="border-t border-white/20 pt-2 grid grid-cols-2 gap-2 text-xs">
-                    <div className="bg-white/10 rounded-xl p-2">
+                    <div className="p-2" style={{ borderRadius: 12, background: "rgba(255,255,255,0.12)" }}>
                       <p className="text-white/60">Pastaje ({fmtN(Math.round(kgPreview))} kg nov)</p>
                       <p className="font-black text-white">{fmtPesos(pesosPreview)}</p>
                     </div>
                     {supPreview > 0 && (
-                      <div className="bg-amber-500/30 rounded-xl p-2">
+                      <div className="p-2" style={{ borderRadius: 12, background: "rgba(245,158,11,0.30)" }}>
                         <p className="text-amber-200">💊 Suplemento</p>
                         <p className="font-black text-amber-100">{fmtPesos(supPreview)}</p>
                       </div>
@@ -12952,7 +13214,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
             <button onClick={() => {
               const montoStr = window.prompt("Cobro anterior de pastaje.\n\n¿Cuánto cobraste? (en pesos, solo el número):");
               if (montoStr == null) return;
-              const monto = Math.round(parseFloat(String(montoStr).replace(/[^0-9.]/g, "")) || 0);
+              const monto = Math.round(parseMontoAR(montoStr));
               if (monto <= 0) { toast("Monto inválido", "warn"); return; }
               const fecha = window.prompt("¿Qué fecha? (AAAA-MM-DD)", hoy) || hoy;
               const nuevoCobro = {
@@ -13124,7 +13386,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                   <span className="flex-1 text-sm text-slate-700 font-semibold">{o.origen}</span>
                   <span className="text-xs text-slate-400 font-semibold">{o.cab} cab</span>
                   <span className="font-black text-sm text-emerald-700">{fmtN(Math.round(o.kgDev))} kg</span>
-                  <span className="text-xs text-slate-400">${fmtK1(o.kgDev * precioNov)}</span>
+                  <span className="text-xs text-slate-400">{fmtK1(o.kgDev * precioNov)}</span>
                 </div>
               );
             })}
@@ -13133,7 +13395,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
             <span className="font-black text-slate-700">Total devengado hoy</span>
             <div className="text-right">
               <span className="font-black text-emerald-700">{fmtN(Math.round(totalKgDev))} kg nov</span>
-              <span className="text-slate-400 text-xs ml-2">${fmtK1(totalKgDev * precioNov)}</span>
+              <span className="text-slate-400 text-xs ml-2">{fmtK1(totalKgDev * precioNov)}</span>
             </div>
           </div>
         </div>
@@ -13244,8 +13506,8 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         <div>
           <h2 className="font-black text-slate-800 text-xl tracking-tight">🤝 Pastaje</h2>
           <p className="text-xs text-slate-400 mt-0.5">
-            {totalCabPastaje} cab · <span className="text-slate-400">por cobrar:</span> <span className="font-bold text-emerald-700">{fmtN(Math.round(kgTotalesHoy))} kg nov</span>
-            {kgPendientes > 0 && <> · <span className="text-amber-600 font-bold">{fmtN(Math.round(kgPendientes))} kg por cobrar</span></>}
+            {totalCabPastaje} cab · <span className="text-slate-400">devengado sin facturar:</span> <span className="font-bold text-emerald-700">{fmtN(Math.round(kgTotalesHoy))} kg nov</span>
+            {kgPendientes > 0 && <> · <span className="text-amber-600 font-bold">{fmtN(Math.round(kgPendientes))} kg facturados sin cobrar</span></>}
           </p>
         </div>
         <button onClick={syncToParent}
@@ -13285,6 +13547,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
       {modal === "tropa"   && <ModalNuevaTropa   onClose={() => setModal(null)} />}
       {modal === "evento"  && <ModalEvento        onClose={() => setModal(null)} />}
       {modal === "egresos" && <ModalEgresosMulti  onClose={() => setModal(null)} />}
+      {modal === "pago" && pagoCtx && <ModalPagoCuenta ctx={pagoCtx} onClose={() => { setModal(null); setPagoCtx(null); }} />}
       {modal === "tercero" && <ModalTercero        onClose={() => setModal(null)} />}
       {tropaEgreso         && <ModalEgreso tropa={tropaEgreso} onClose={() => setTropaEgreso(null)} />}
       {tropaSuplemento     && <ModalSuplemento tropa={tropaSuplemento} onClose={() => setTropaSuplemento(null)} />}
