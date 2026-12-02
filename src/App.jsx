@@ -109,6 +109,10 @@ import {
 import { PieChart, Pie, Cell, Tooltip as RTooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from "recharts";
 import { DollarSign, Calculator, TrendingUp, ArrowLeft, Wheat, Scale, Zap, Map, BarChart2, Plus, Minus, RefreshCw } from "lucide-react";
 
+// Fecha de HOY (YYYY-MM-DD) en la zona horaria del usuario. toISOString() da la fecha UTC:
+// en Argentina, de 21 a 24 h ya devolvía el día siguiente (cortes de cobro con un día de más).
+const hoyLocalISO = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
 // ── Firebase init ─────────────────────────────────────────────────────────────
 const firebaseConfig = {
   apiKey: "AIzaSyAt_J0nsKI_9X69jgr_Q8R2z-KbO875nhg",
@@ -637,7 +641,7 @@ function descargarRespaldo() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `soypekun-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `soypekun-respaldo-${hoyLocalISO()}.json`;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     return true;
@@ -6212,7 +6216,7 @@ function DiagnosticoPreniez({ criaDatos, setCriaActiva, anoViendo, onToast }) {
     diagnosticos: [...(p.diagnosticos ?? []), {
       id: "diag_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
       tipo: "tacto",
-      fecha: new Date().toISOString().slice(0, 10),
+      fecha: hoyLocalISO(),
       servicio: "primavera",
       anioServicio: new Date().getFullYear(),
       vacasRevisadas: madresActuales,
@@ -6965,7 +6969,7 @@ function MiCampo({ onVolver, onSincronizar, cria, setCria, recria, setRecria, te
   // ── Kg reales producidos por tropas de pastaje en el campo ───────────────
   // Solo terneros (cat=terneras) y recría (cat=recria) generan carne en el campo
   // Fórmula: cab × gdpEstimado × días en campo
-  const hoyStr = new Date().toISOString().slice(0, 10);
+  const hoyStr = hoyLocalISO();
   const tropas = campoPastaje?.tropas ?? [];
   const diasEntrePast = (desde, hasta) => {
     if (!desde) return 0;
@@ -7039,7 +7043,7 @@ function MiCampo({ onVolver, onSincronizar, cria, setCria, recria, setRecria, te
   const margenBrutoTerm = ingresoTerm - costoFeedlotAnual - sanidadTerm;
   // Devengado de pastaje hasta hoy (kg × precio novillo) — incluye lo cobrado + lo pendiente
   const precioNovPastaje = (campoPastaje?.precioNov || precioNovilloGlobal || 4300);
-  const hoyPast = new Date().toISOString().slice(0, 10);
+  const hoyPast = hoyLocalISO();
   const diasEntrePast2 = (desde, hasta) => {
     if (!desde) return 0;
     const parse = s => { const [y,m,d] = String(s).slice(0,10).split("-").map(Number); return new Date(y,m-1,d); };
@@ -8024,7 +8028,7 @@ function MiCampo({ onVolver, onSincronizar, cria, setCria, recria, setRecria, te
                                     machosDestetados: (ciclo.machosDestetados ?? 0) + m,
                                     hembrasDestetadas: (ciclo.hembrasDestetadas ?? 0) + h,
                                     estado: restantes === 0 ? "destetado" : "al_pie",
-                                    fechaDesteReal: restantes === 0 ? new Date().toISOString().slice(0, 10) : ciclo.fechaDesteReal,
+                                    fechaDesteReal: restantes === 0 ? hoyLocalISO() : ciclo.fechaDesteReal,
                                     transferidoRecria: true,
                                   });
                                   // 2) Pasar ESTE lote a Recría — exactamente lo que salió de cría (no se duplica)
@@ -8042,7 +8046,7 @@ function MiCampo({ onVolver, onSincronizar, cria, setCria, recria, setRecria, te
                                     accion: "destete-recria",
                                     label: "Destete → Recría",
                                     emoji: "🐄",
-                                    fecha: new Date().toISOString().slice(0, 10),
+                                    fecha: hoyLocalISO(),
                                     anoGanadero,
                                     cicloId: ciclo.id ?? null,
                                     machos: m, hembras: h, hembrasRep, hembrasVta,
@@ -10174,7 +10178,7 @@ function CompraRecria({ onGuardar, onToast, onAgregarAlCampo }) {
   const [inflacionSim, setInflacionSim] = useState(null); // null = usa la global
   const inflacion = inflacionSim !== null ? inflacionSim : inflacionBase;
 
-  const hoyStr = new Date().toISOString().slice(0, 10);
+  const hoyStr = hoyLocalISO();
   const MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
   const fmt = n => n?.toLocaleString("es-AR") ?? "0";
   const fmtM = n => `$ ${Math.round(n).toLocaleString("es-AR")}`;
@@ -11072,7 +11076,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
   const setPrecioNov = (v) => updateLocal({ precioNov: v });
 
   // ── Estados de VistaCobros ────────────────────────────────────────────────
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyLocalISO();
   const [modoCobro,    setModoCobro]    = useState("semestral");
   const [fechaHasta,   setFechaHasta]   = useState(hoy);
   const [showLiquidar, setShowLiquidar] = useState(false);
@@ -11123,7 +11127,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
     recria:   { bg: "bg-violet-50",  border: "border-violet-200",  text: "text-violet-800",  strip: "bg-violet-500",   dot: "#8b5cf6" },
   };
 
-  const HOY_FIJO = new Date().toISOString().slice(0, 10);
+  const HOY_FIJO = hoyLocalISO();
 
   // Completar SOLO datos faltantes (fecha de ingreso vacía o tercero sin asignar).
   // No reescribe fechas válidas ya cargadas — antes pisaba fechas recientes.
@@ -11143,7 +11147,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
 
   const diasEntre = (desde, hasta) => {
     const parseLocal = (s) => {
-      const str = s || hoy; // hoy ya es new Date().toISOString().slice(0,10) — solo fecha
+      const str = s || hoy; // hoy = hoyLocalISO() — solo fecha, en hora local
       const [y, m, d] = String(str).slice(0, 10).split("-").map(Number);
       return new Date(y, m - 1, d);
     };
@@ -11273,7 +11277,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
   const ModalNuevaTropa = ({ onClose }) => {
     const GDP_DEFAULTS  = { terneros: 0.6, terneras: 0.6, recria: 0.5, vacas: 0.3, vaquillonas: 0.4, toros: 0.4 };
     const PESO_DEFAULTS = { terneros: 180, terneras: 180, recria: 200, vacas: 380, toros: 450 };
-    const [form, setForm] = useState({ cat: "vacas", cab: 10, origen: "", terceroId: terceros[0]?.id ?? "", fechaIngreso: new Date().toISOString().slice(0, 10), servicio: "ninguno", pesoEntradaKg: 380, gdpEstimado: 0.3, tropaOrigenId: "", tropaOrigenNombre: "" });
+    const [form, setForm] = useState({ cat: "vacas", cab: 10, origen: "", terceroId: terceros[0]?.id ?? "", fechaIngreso: hoyLocalISO(), servicio: "ninguno", pesoEntradaKg: 380, gdpEstimado: 0.3, tropaOrigenId: "", tropaOrigenNombre: "" });
     const set = (k) => (e) => {
       const val = e.target ? e.target.value : e;
       setForm(p => {
@@ -11370,7 +11374,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
     const cabActual = tropa.cabActual ?? tropa.cab;
     const [form, setForm] = useState({
       cantidad: cabActual,
-      fechaEgreso: new Date().toISOString().slice(0, 10),
+      fechaEgreso: hoyLocalISO(),
       motivo: "venta",
       obs: "",
     });
@@ -11481,7 +11485,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
 
   // ── Modal Evento ──────────────────────────────────────────────────────────
   const ModalEvento = ({ onClose }) => {
-    const [form, setForm] = useState({ tipo: "servicio-verano", tropaId: tropas[0]?.id ?? "", fecha: new Date().toISOString().slice(0, 10), cab: 0, obs: "" });
+    const [form, setForm] = useState({ tipo: "servicio-verano", tropaId: tropas[0]?.id ?? "", fecha: hoyLocalISO(), cab: 0, obs: "" });
     const set = (k) => (e) => setForm(p => ({ ...p, [k]: e.target ? e.target.value : e }));
     const tropaSelec = tropas.find(t => String(t.id) === String(form.tropaId));
     const guardar = () => {
@@ -11542,7 +11546,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
   // Salidas múltiples (venta/traslado): descuenta cada tropa y guarda el tramo
   // con su fecha, para que el próximo cobro prorratee los días correctamente.
   const ModalEgresosMulti = ({ onClose }) => {
-    const hoy2 = new Date().toISOString().slice(0, 10);
+    const hoy2 = hoyLocalISO();
     const tropasConCab = tropas.filter(t => (t.cabActual ?? t.cab) > 0);
     const lineaNueva = () => ({ tropaId: tropasConCab[0]?.id ?? "", cantidad: 1, fecha: hoy2, tipo: "venta", obs: "" });
     const [lineas, setLineas] = useState([lineaNueva()]);
@@ -12362,7 +12366,8 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         supDetalle,
         egresos: egresosPreview,
         totalPesos: totalPreview,
-        estado: "pendiente",
+        estado: (ajusteKg > 0 && aPagarPreview <= 0) ? "pagado" : "pendiente",
+        ...((ajusteKg > 0 && aPagarPreview <= 0) ? { fechaPago: hoy, montoPagado: 0, saldadoConCuenta: true } : {}),
         fechaCreacion: hoy,
         tropasSnapshot,
         aPagar: aPagarPreview,
@@ -12387,7 +12392,11 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         };
       }));
       setShowLiquidar(false);
-      toast(`✅ Liquidación: ${fmtN(Math.round(kgPreview))} kg pastaje + ${fmtPesos(supPreview)} suplemento = ${fmtPesos(totalPreview)} total${ajustePesos ? " · a pagar " + fmtPesos(aPagarPreview) : ""}`, "success");
+      if (ajusteKg > 0 && aPagarPreview <= 0) {
+        setExpandPag(true);
+        toast(`✅ Cobro de ${fmtPesos(totalPreview)} saldado con el saldo a favor${saldoKgDespues > 0.01 ? " · le quedan " + fmtKg1(saldoKgDespues) + " kg nov a favor" : ""}`, "success");
+      } else
+      toast(`✅ Liquidación: ${fmtN(Math.round(kgPreview))} kg pastaje + ${fmtPesos(supPreview)} suplemento = ${fmtPesos(totalPreview)} total${ajustePesos ? " · a pagar " + fmtPesos(aPagarPreview) : ""}${saldoKgDespues > 0.01 ? " · quedan " + fmtKg1(saldoKgDespues) + " kg a favor" : ""}`, "success");
     };
 
     // Anular un cobro: restaura el devengado de las tropas al estado anterior y lo elimina.
@@ -12439,7 +12448,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
       const supDet = cobro.supDetalle;
       const extraDias = lineas.reduce((s, l) => s + ((l.diasDetalle || []).length > 1 ? 16 + l.diasDetalle.reduce((a, d) => a + 17 + ((d.nombres || []).length > 1 ? d.nombres.length * 14 : 0), 0) : 0), 0);
       const egs = cobro.egresos || [];
-      const H = 320 + lineas.length * 72 + extraDias + (tieneSuplemento ? 160 : 120) + (supDet ? 70 + supDet.meses.length * 26 : 0) + (egs.length ? 80 + egs.length * 36 : 0) + (cobro.cuenta && Math.abs(cobro.cuenta.kgAplicados || 0) > 0 ? 96 + ((cobro.cuenta.saldoKgDespues || 0) > 0.01 ? 22 : 0) : 0);
+      const H = 320 + lineas.length * 72 + extraDias + (tieneSuplemento ? 160 : 120) + (supDet ? 70 + supDet.meses.length * 26 : 0) + (egs.length ? 80 + egs.length * 36 : 0) + (cobro.cuenta && Math.abs(cobro.cuenta.kgAplicados || 0) > 0 ? ((cobro.cuenta.saldoKgDespues || 0) > 0.01 ? 176 : 118) : 0);
       const SCALE = 3; // alta resolución: se comparte sin pixelarse
       canvas.width = W * SCALE; canvas.height = H * SCALE;
       canvas.style.width = W + "px"; canvas.style.height = H + "px";
@@ -12705,27 +12714,51 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         if (cta) {
           const credito = cta.kgAplicados > 0;
           const queda = (cta.saldoKgDespues || 0) > 0.01;
-          const boxH = 96 + (queda ? 22 : 0);
+          const idxCta = cta.indice || cobro.precioNov || 0;
+          const saldoAntes = Math.abs(cta.saldoKgAntes ?? cta.kgAplicados);
+          const boxH = queda ? 176 : 118;
           ctx.fillStyle = credito ? "#ECF6EF" : "#FBEAEA";
           ctx.fillRect(0, y, W, boxH);
           ctx.fillStyle = credito ? "#1F7A3D" : "#C23B3B";
           ctx.font = "bold 13px system-ui, sans-serif";
-          ctx.fillText(credito ? "💵 PAGO A CUENTA DEL CLIENTE" : "⚠ SALDO ADEUDADO DEL PERÍODO ANTERIOR", padding, y + 26);
+          ctx.fillText(credito ? "💵 SALDO A FAVOR DEL CLIENTE" : "⚠ SALDO ADEUDADO DEL PERÍODO ANTERIOR", padding, y + 26);
+          // filas: saldo que tenía · total del período · descuento
           ctx.fillStyle = "#3D4E52";
           ctx.font = "13px system-ui, sans-serif";
-          ctx.fillText("Total del período", padding + 8, y + 52);
-          ctx.fillText((credito ? "− Se descuentan " : "+ Se suman ") + fmtKg1(Math.abs(cta.kgAplicados)) + " kg nov × $" + fmtN(cta.indice) + "/kg", padding + 8, y + 76);
+          ctx.fillText(credito ? "Saldo a favor antes de este cobro" : "Saldo que adeudaba", padding + 8, y + 52);
+          ctx.fillText("Total del período", padding + 8, y + 76);
+          ctx.fillText((credito ? "− Se descuentan " : "+ Se suman ") + fmtKg1(Math.abs(cta.kgAplicados)) + " kg nov × $" + fmtN(idxCta) + "/kg", padding + 8, y + 100);
           ctx.textAlign = "right";
           ctx.font = "bold 13px system-ui, sans-serif";
-          ctx.fillStyle = "#163049";
-          ctx.fillText(fmtPesos(cobro.totalPesos ?? cobro.pesos), W - padding, y + 52);
           ctx.fillStyle = credito ? "#1F7A3D" : "#C23B3B";
-          ctx.fillText((credito ? "−" : "+") + fmtPesos(Math.abs(cta.pesosAplicados)), W - padding, y + 76);
+          ctx.fillText(fmtKg1(saldoAntes) + " kg nov  (≈ " + fmtPesos(saldoAntes * idxCta) + ")", W - padding, y + 52);
+          ctx.fillStyle = "#163049";
+          ctx.fillText(fmtPesos(cobro.totalPesos ?? cobro.pesos), W - padding, y + 76);
+          ctx.fillStyle = credito ? "#1F7A3D" : "#C23B3B";
+          ctx.fillText((credito ? "−" : "+") + fmtPesos(Math.abs(cta.pesosAplicados)), W - padding, y + 100);
           ctx.textAlign = "left";
           if (queda) {
+            // Recuadro destacado: lo que le queda a favor para el próximo cobro
+            const bx = padding, by = y + 114, bw = W - padding * 2, bh = 50;
+            ctx.fillStyle = "#D5EEDC";
+            ctx.beginPath();
+            if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 10); else ctx.rect(bx, by, bw, bh);
+            ctx.fill();
+            ctx.strokeStyle = "#8FD0A0"; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = "#1F7A3D";
+            ctx.font = "bold 12px system-ui, sans-serif";
+            ctx.fillText("QUEDA A FAVOR DEL CLIENTE", bx + 14, by + 22);
             ctx.fillStyle = "#5A6B6E";
-            ctx.font = "italic 11px system-ui, sans-serif";
-            ctx.fillText("Queda a cuenta para el próximo cobro: " + fmtKg1(cta.saldoKgDespues) + " kg nov", padding + 8, y + 100);
+            ctx.font = "11px system-ui, sans-serif";
+            ctx.fillText("Se descuenta en el próximo cobro, al índice de ese día", bx + 14, by + 38);
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#1F7A3D";
+            ctx.font = "700 20px 'Space Grotesk', system-ui, sans-serif";
+            ctx.fillText(fmtKg1(cta.saldoKgDespues) + " kg nov", bx + bw - 14, by + 24);
+            ctx.fillStyle = "#5A6B6E";
+            ctx.font = "11px system-ui, sans-serif";
+            ctx.fillText("≈ " + fmtPesos(cta.saldoKgDespues * idxCta) + " al índice $" + fmtN(idxCta), bx + bw - 14, by + 40);
+            ctx.textAlign = "left";
           }
           y += boxH;
         }
@@ -12761,6 +12794,11 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
         ctx.font = "700 34px 'Space Grotesk', system-ui, sans-serif";
         ctx.fillStyle = "#5BD67C";
         ctx.fillText(fmtPesos(cta ? (cobro.aPagar ?? cobro.totalPesos ?? cobro.pesos) : (cobro.totalPesos ?? cobro.pesos)), W - padding, y + (tieneSuplemento ? 52 : 46));
+        if (cta && cta.kgAplicados > 0 && (cobro.aPagar ?? 1) <= 0) {
+          ctx.fillStyle = "#9FE0B0";
+          ctx.font = "bold 11px system-ui, sans-serif";
+          ctx.fillText("✓ Cubierto con el saldo a favor", W - padding, y + (tieneSuplemento ? 72 : 64));
+        }
         ctx.textAlign = "left";
 
         // ── Footer + recorte: H es una estimación por arriba; se corta el sobrante para no dejar un hueco al pie ──
@@ -12802,12 +12840,15 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                 </div>
                 <p className="text-xs text-slate-500">{fmtFecha(c.fechaDesde)} → {fmtFecha(c.fechaHasta)}</p>
                 <p className="text-xs text-slate-400 mt-0.5">{(c.lineas || []).reduce((s, l) => s + (l.nTropas || 1), 0)} tropas{(c.egresos || []).length ? " · " + c.egresos.reduce((s, e) => s + (e.cab || 0), 0) + " cab salieron" : ""} · nov ${fmtN(c.precioNov)}/kg</p>
-                {c.estado === "pagado" && c.fechaPago && <p className="text-xs text-emerald-600 mt-0.5">pagado {fmtFecha(c.fechaPago)}{c.montoPagado != null ? " · recibido " + fmtPesos(c.montoPagado) : ""}</p>}
+                {c.estado === "pagado" && c.fechaPago && <p className="text-xs text-emerald-600 mt-0.5">pagado {fmtFecha(c.fechaPago)}{c.saldadoConCuenta ? " · saldado con saldo a favor" : (c.montoPagado != null ? " · recibido " + fmtPesos(c.montoPagado) : "")}</p>}
               </div>
               <div className="text-right shrink-0">
                 <p className="font-black text-slate-800 text-xl">{fmtPesos(c.aPagar ?? c.totalPesos ?? c.pesos)}</p>
                 {c.cuenta && Math.abs(c.cuenta.kgAplicados || 0) > 0 && (
                   <p className="text-[11px] font-bold" style={{ color: c.cuenta.kgAplicados > 0 ? "#1F7A3D" : "#C23B3B" }}>{c.cuenta.kgAplicados > 0 ? "a cuenta −" : "deuda ant. +"}{fmtPesos(Math.abs(c.cuenta.pesosAplicados))} · total {fmtPesos(c.totalPesos)}</p>
+                )}
+                {(c.cuenta?.saldoKgDespues || 0) > 0.01 && (
+                  <p className="text-[11px] font-black" style={{ color: "#1F7A3D" }}>quedan {fmtKg1(c.cuenta.saldoKgDespues)} kg nov a favor</p>
                 )}
                 <p className="text-xs text-slate-400">{fmtN(c.kgTotal)} kg pastaje</p>
                 {c.pesosSup > 0 && <p className="text-xs text-amber-600 font-bold">+ {fmtPesos(c.pesosSup)} sup.</p>}
@@ -13066,7 +13107,7 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                     { label: "Hace 7 días", dias: -7 },
                   ].map(({ label, dias }) => {
                     const d = new Date(); d.setDate(d.getDate() + dias);
-                    const f = d.toISOString().slice(0, 10);
+                    const f = hoyLocalISO(d);
                     return (
                       <button key={label} onClick={() => setFechaHasta(f)}
                         className={`flex-1 text-xs font-black py-1.5 rounded-xl border-2 transition-all ${fechaHasta === f ? "bg-slate-800 text-white border-slate-800" : "bg-white text-slate-600 border-slate-200 hover:border-slate-400"}`}>
@@ -13176,15 +13217,33 @@ function PastajeCampo({ pastaje, setPastaje, precioNovillo = 2800, stockPropio, 
                   </div>
                   {ajustePesos !== 0 && (
                     <div className="pt-2 space-y-1" style={{ borderTop: "1px solid rgba(255,255,255,0.2)" }}>
+                      <div className="flex items-start justify-between gap-2 text-sm">
+                        <span className="text-white/75">{saldoKgProp > 0 ? "Saldo a favor del cliente" : "Saldo que adeuda el cliente"}</span>
+                        <span className="text-right shrink-0">
+                          <span className="block font-black text-white">{fmtKg1(Math.abs(saldoKgProp))} kg nov</span>
+                          <span className="block text-[11px] text-white/50">≈ {fmtPesos(Math.abs(saldoKgProp) * precioNov)} al índice de hoy</span>
+                        </span>
+                      </div>
                       <div className="flex items-center justify-between gap-2 text-sm">
-                        <span style={{ color: ajustePesos > 0 ? "#9FE0B0" : "#F5B4B4" }}>{ajustePesos > 0 ? "− Pago a cuenta" : "+ Saldo adeudado"} ({fmtKg1(Math.abs(ajusteKg))} kg × ${fmtN(precioNov)})</span>
+                        <span style={{ color: ajustePesos > 0 ? "#9FE0B0" : "#F5B4B4" }}>{ajustePesos > 0 ? "− Se descuentan" : "+ Se suman"} {fmtKg1(Math.abs(ajusteKg))} kg × ${fmtN(precioNov)}</span>
                         <span className="font-black shrink-0" style={{ color: ajustePesos > 0 ? "#9FE0B0" : "#F5B4B4" }}>{ajustePesos > 0 ? "−" : "+"}{fmtPesos(Math.abs(ajustePesos))}</span>
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-black uppercase tracking-widest text-white/80">A pagar</span>
                         <span className="text-2xl font-black" style={{ color: "#5BD67C" }}>{fmtPesos(aPagarPreview)}</span>
                       </div>
-                      {saldoKgDespues > 0.01 && <p className="text-[11px] text-white/60">Queda a cuenta para el próximo cobro: {fmtKg1(saldoKgDespues)} kg nov</p>}
+                      {ajusteKg > 0 && aPagarPreview <= 0 && (
+                        <p className="text-[11px] text-white/60">El saldo a favor cubre todo el período: al confirmar, el cobro queda saldado.</p>
+                      )}
+                      {saldoKgDespues > 0.01 && (
+                        <div className="flex items-center justify-between gap-2 mt-1 px-3 py-2" style={{ borderRadius: 10, background: "rgba(91,214,124,0.16)", border: "1px solid rgba(91,214,124,0.45)" }}>
+                          <span className="text-xs font-black uppercase tracking-widest" style={{ color: "#9FE0B0" }}>Queda a favor del cliente</span>
+                          <span className="text-right shrink-0">
+                            <span className="block text-lg font-black" style={{ color: "#5BD67C" }}>{fmtKg1(saldoKgDespues)} kg nov</span>
+                            <span className="block text-[11px] text-white/60">≈ {fmtPesos(saldoKgDespues * precioNov)} al índice de hoy · para el próximo cobro</span>
+                          </span>
+                        </div>
+                      )}
                     </div>
                   )}
                   <div className="border-t border-white/20 pt-2 grid grid-cols-2 gap-2 text-xs">
